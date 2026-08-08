@@ -1,0 +1,13 @@
+.DS_Store
+
+# Keep personal photos and generated image outputs out of this Skill repository.
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.heic
+*.tif
+*.tiff
+generated_images/
+output/
+tmp/
