@@ -1,6 +1,6 @@
 ---
 name: paint-photo-impressionist
-description: Transform a user-supplied photograph into generated oil-painting candidates by reading the scene, automatically choosing a Vincent van Gogh-inspired or Claude Monet-inspired visual treatment, and applying faithful, interpretive, or expressive transformation strength. Use for photo-to-oil-painting edits, automatic Van Gogh-versus-Monet selection, painterly reinterpretation of portraits, travel photos, landscapes, gardens, water, city scenes, night scenes, or requests for multiple Impressionist/Post-Impressionist candidates while preserving source identity as requested.
+description: Transform a user-supplied photograph into generated oil-painting candidates by reading the scene, automatically choosing a Vincent van Gogh-inspired or Claude Monet-inspired visual treatment, applying faithful, interpretive, or expressive transformation strength, and recommending the strongest result after comparison. Use for photo-to-oil-painting edits, automatic Van Gogh-versus-Monet selection, painterly reinterpretation of portraits, travel photos, landscapes, gardens, water, city scenes, night scenes, or requests for multiple Impressionist/Post-Impressionist candidates while preserving source identity as requested.
 ---
 
 # Photo to Impressionist Oil
@@ -22,6 +22,7 @@ Read both references before generating:
 - Preserve the source orientation and aspect ratio unless the user requests another format.
 - Default to `interpretive` transformation. Honor `faithful` or `expressive` when requested.
 - Default to three separately generated candidates. Generate one candidate only when the user explicitly asks for one.
+- After generating the default three candidates, always select and clearly identify one unique best recommendation. Do not leave the user to compare them without guidance.
 - Preserve recognizable faces. Do not change apparent age, skin tone, hairstyle, body type, pose, clothing category, or number of people unless the user requests it.
 - Preserve source-specific spatial relationships before small detail. Do not invent prominent people, objects, architecture, weather, or text.
 - Use no typography, frame, border, signature, logo, caption, or watermark unless requested.
@@ -91,13 +92,27 @@ Inspect every result for:
 
 Regenerate a failed candidate once with one targeted correction. Strengthen the violated invariant or missing visual mechanism; do not rewrite unrelated parts of the prompt.
 
-### 7. Return the work
+### 7. Select the recommendation
+
+After all candidates pass inspection, compare them using this priority order:
+
+1. preservation of source identity, composition, pose, geometry, and defining relationships;
+2. compatibility between the photograph's visible evidence and the applied painter grammar;
+3. convincing oil-paint materiality and coherent brush direction;
+4. focal clarity, absence of distracting inventions, and strength at both full view and thumbnail size;
+5. overall emotional and pictorial resolution.
+
+Choose exactly one candidate as **Recommended**. Do not hedge with a tie. When two candidates are close, prefer the one that preserves the source more faithfully while achieving a complete painterly transformation. Give a concise reason grounded in visible evidence, then state what preference each non-recommended candidate better serves.
+
+### 8. Return the work
 
 Show all generated images, then report:
 
+- the unique recommended candidate first, with a concise evidence-based reason;
 - automatic choice and a one-sentence reason;
 - transformation strength;
 - candidate labels and the major difference among them;
+- the specific preference or use case better served by each non-recommended candidate;
 - final prompt for each candidate;
 - saved paths when the outputs are project-bound.
 

@@ -1,4 +1,4 @@
 interface:
   display_name: "Photo to Impressionist Oil"
-  short_description: "Choose Van Gogh or Monet for photo oil paintings"
-  default_prompt: "Use $paint-photo-impressionist to analyze this photo, choose Van Gogh or Monet, and generate three oil-painting candidates."
+  short_description: "Generate and recommend Van Gogh or Monet photo paintings"
+  default_prompt: "Use $paint-photo-impressionist to analyze this photo, generate three Van Gogh or Monet oil-painting candidates, and recommend the strongest result."
